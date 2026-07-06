@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flashcard - Desmentindo Fake News</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.card{
+    width:340px;
+    height:220px;
+    perspective:1000px;
+    cursor:pointer;
+}
+
+.inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:transform .8s;
+    transform-style:preserve-3d;
+}
+
+.card.flip .inner{
+    transform:rotateY(180deg);
+}
+
+.face{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    backface-visibility:hidden;
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+.front{
+    background:white;
+}
+
+.front h2{
+    color:#5a31d4;
+    margin-bottom:15px;
+}
+
+.front p{
+    color:#555;
+    font-size:17px;
+}
+
+.back{
+    background:#5a31d4;
+    color:white;
+    transform:rotateY(180deg);
+}
+
+.back h2{
+    margin-bottom:15px;
+}
+
+.back p{
+    line-height:1.5;
+    font-size:16px;
+}
+
+small{
+    margin-top:18px;
+    opacity:.8;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="flashcard">
+    <div class="inner">
+
+        <div class="face front">
+            <h2>📰 Fake ou Verdade?</h2>
+            <p>"Tudo o que aparece nas redes sociais é verdadeiro."</p>
+            <small>Clique para virar ➜</small>
+        </div>
+
+        <div class="face back">
+            <h2>✅ Isso é falso!</h2>
+            <p>
+                Nem toda informação publicada na internet é confiável.
+                Antes de compartilhar, verifique a fonte, compare com
+                veículos de comunicação confiáveis e procure evidências.
+            </p>
+            <small>Clique para voltar ↺</small>
+        </div>
+
+    </div>
+</div>
+
+<script>
+const card = document.getElementById("flashcard");
+
+card.addEventListener("click", () => {
+    card.classList.toggle("flip");
+});
+</script>
+
+</body>
+</html>
